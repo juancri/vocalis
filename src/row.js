@@ -13,7 +13,8 @@ var Row = GObject.registerClass({
     InternalChildren: [
         'playbackStack', 'mainStack', 'waveformStack', 'rightStack',
         'name', 'entry', 'date', 'duration', 'revealer', 'playbackControls',
-        'saveBtn', 'playBtn', 'pauseBtn',
+        'saveBtn', 'playBtn', 'pauseBtn', 'actionBtnRevealer', 'deleteBtnRevealer',
+        'bottomDeleteRevealer',
     ],
     Signals: {
         'play': { param_types: [GObject.TYPE_STRING] },
@@ -34,6 +35,7 @@ var Row = GObject.registerClass({
         this._recording = recording;
         this._expanded = false;
         this._editMode = false;
+        this._isNewRecording = false;
 
         super._init({});
 
@@ -58,6 +60,8 @@ var Row = GObject.registerClass({
         recording.bind_property('name', this._name, 'label', GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.DEFAULT);
         recording.bind_property('name', this._entry, 'text', GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.DEFAULT);
         this.bind_property('expanded', this._revealer, 'reveal_child', GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.DEFAULT);
+        this.bind_property('expanded', this._actionBtnRevealer, 'reveal_child', GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.DEFAULT);
+        this.bind_property('expanded', this._deleteBtnRevealer, 'reveal_child', GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.DEFAULT);
 
         this.actionGroup = new Gio.SimpleActionGroup();
 
@@ -184,19 +188,32 @@ var Row = GObject.registerClass({
             this._entry.grab_focus();
             /* TODO: this._saveBtn.grab_default(); */
             this._rightStack.visible_child_name = 'save';
+            this._actionBtnRevealer.reveal_child = false;
+            this._bottomDeleteRevealer.reveal_child = this._isNewRecording;
         } else {
             this._rightStack.visible_child_name = 'options';
+            this._actionBtnRevealer.reveal_child = this.expanded;
+            this._bottomDeleteRevealer.reveal_child = false;
+            this._isNewRecording = false;
             this.grab_focus();
         }
 
         for (const action of this.actionGroup.list_actions()) {
-            if (action !== 'save')
+            if (action !== 'save' && action !== 'delete')
                 this.actionGroup.lookup(action).enabled = !state;
         }
     }
 
     get editMode() {
         return this._editMode;
+    }
+
+    set isNewRecording(state) {
+        this._isNewRecording = state;
+    }
+
+    get isNewRecording() {
+        return this._isNewRecording;
     }
 
     set expanded(state) {

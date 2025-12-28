@@ -25,13 +25,74 @@
                       <object class="GtkBox">
                         <property name="orientation">vertical</property>
                         <child>
-                          <object class="GtkLabel" id="name">
-                            <property name="ellipsize">end</property>
-                            <property name="single_line_mode">True</property>
-                            <property name="xalign">0</property>
-                            <style>
-                              <class name="heading"/>
-                            </style>
+                          <object class="GtkBox">
+                            <property name="spacing">6</property>
+                            <child>
+                              <object class="GtkLabel" id="name">
+                                <property name="ellipsize">end</property>
+                                <property name="single_line_mode">True</property>
+                                <property name="xalign">0</property>
+                                <style>
+                                  <class name="heading"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkRevealer" id="actionBtnRevealer">
+                                <property name="transition_type">GTK_REVEALER_TRANSITION_TYPE_CROSSFADE</property>
+                                <property name="transition_duration">150</property>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="spacing">2</property>
+                                    <child>
+                                      <object class="GtkButton" id="editBtn">
+                                        <property name="valign">center</property>
+                                        <property name="receives_default">True</property>
+                                        <property name="tooltip_text" translatable="yes">Rename</property>
+                                        <property name="action_name">recording.rename</property>
+                                        <property name="icon_name">document-edit-symbolic</property>
+                                        <style>
+                                          <class name="flat"/>
+                                          <class name="circular"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="exportBtn">
+                                        <property name="valign">center</property>
+                                        <property name="receives_default">True</property>
+                                        <property name="tooltip_text" translatable="yes">Export</property>
+                                        <property name="action_name">recording.export</property>
+                                        <property name="icon_name">document-save-symbolic</property>
+                                        <style>
+                                          <class name="flat"/>
+                                          <class name="circular"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkRevealer" id="deleteBtnRevealer">
+                                <property name="transition_type">GTK_REVEALER_TRANSITION_TYPE_CROSSFADE</property>
+                                <property name="transition_duration">150</property>
+                                <child>
+                                  <object class="GtkButton" id="deleteBtn">
+                                    <property name="valign">center</property>
+                                    <property name="receives_default">True</property>
+                                    <property name="tooltip_text" translatable="yes">Delete</property>
+                                    <property name="action_name">recording.delete</property>
+                                    <property name="icon_name">user-trash-symbolic</property>
+                                    <style>
+                                      <class name="flat"/>
+                                      <class name="circular"/>
+                                    </style>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
                           </object>
                         </child>
                         <child>
@@ -94,31 +155,12 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkBox">
+                  <object class="GtkCenterBox">
                     <property name="margin_start">14</property>
                     <property name="margin_end">14</property>
                     <property name="margin_top">18</property>
-                    <child>
-                      <object class="GtkBox" id="deleteBtnBox">
-                        <child>
-                          <object class="GtkButton">
-                            <property name="valign">center</property>
-                            <property name="halign">center</property>
-                            <property name="action_name">recording.delete</property>
-                            <property name="receives_default">True</property>
-                            <property name="tooltip_text" translatable="yes">Delete</property>
-                            <property name="icon_name">user-trash-symbolic</property>
-                            <style>
-                              <class name="circular"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
+                    <property name="center-widget">
                       <object class="GtkBox" id="playbackControls">
-                        <property name="hexpand">True</property>
-                        <property name="halign">end</property>
                         <property name="spacing">18</property>
                         <child>
                           <object class="GtkButton">
@@ -199,61 +241,15 @@
                           </object>
                         </child>
                       </object>
-                    </child>
-                    <child>
+                    </property>
+                    <property name="end-widget">
                       <object class="GtkStack" id="rightStack">
-                        <property name="hexpand">True</property>
                         <property name="halign">end</property>
                         <child>
                           <object class="GtkStackPage">
                             <property name="name">options</property>
                             <property name="child">
-                              <object class="AdwSqueezer">
-                                <property name="homogeneous">True</property>
-                                <child>
-                                  <object class="GtkBox">
-                                    <property name="spacing">8</property>
-                                    <child>
-                                      <object class="GtkButton">
-                                        <property name="valign">center</property>
-                                        <property name="halign">center</property>
-                                        <property name="receives_default">True</property>
-                                        <property name="tooltip_text" translatable="yes">Export</property>
-                                        <property name="action_name">recording.export</property>
-                                        <property name="icon_name">document-save-symbolic</property>
-                                        <style>
-                                          <class name="circular"/>
-                                        </style>
-                                      </object>
-                                    </child>
-                                    <child>
-                                      <object class="GtkButton">
-                                        <property name="valign">center</property>
-                                        <property name="halign">center</property>
-                                        <property name="receives_default">True</property>
-                                        <property name="tooltip_text" translatable="yes">Rename</property>
-                                        <property name="action_name">recording.rename</property>
-                                        <property name="icon_name">document-edit-symbolic</property>
-                                        <style>
-                                          <class name="circular"/>
-                                        </style>
-                                      </object>
-                                    </child>
-                                  </object>
-                                </child>
-                                <child>
-                                  <object class="GtkMenuButton">
-                                    <property name="receives_default">True</property>
-                                    <property name="menu_model">optionMenu</property>
-                                    <property name="halign">end</property>
-                                    <property name="valign">center</property>
-                                    <property name="icon_name">view-more-symbolic</property>
-                                    <style>
-                                      <class name="circular"/>
-                                    </style>
-                                  </object>
-                                </child>
-                              </object>
+                              <object class="GtkBox"/>
                             </property>
                           </object>
                         </child>
@@ -277,6 +273,24 @@
                           </object>
                         </child>
                       </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkRevealer" id="bottomDeleteRevealer">
+                    <property name="transition_type">GTK_REVEALER_TRANSITION_TYPE_SLIDE_DOWN</property>
+                    <property name="transition_duration">150</property>
+                    <child>
+                      <object class="GtkButton" id="bottomDeleteBtn">
+                        <property name="halign">center</property>
+                        <property name="margin_top">12</property>
+                        <property name="label" translatable="yes">Delete</property>
+                        <property name="action_name">recording.delete</property>
+                        <style>
+                          <class name="destructive-action"/>
+                          <class name="pill"/>
+                        </style>
+                      </object>
                     </child>
                   </object>
                 </child>
@@ -287,22 +301,4 @@
       </object>
     </child>
   </template>
-  <menu id="optionMenu">
-    <section>
-      <item>
-        <attribute name="action">recording.rename</attribute>
-        <attribute name="label" translatable="yes">Rename</attribute>
-      </item>
-      <item>
-        <attribute name="action">recording.export</attribute>
-        <attribute name="label" translatable="yes">Export</attribute>
-      </item>
-    </section>
-  </menu>
-  <object class="GtkSizeGroup">
-    <widgets>
-      <widget name="rightStack"/>
-      <widget name="deleteBtnBox"/>
-    </widgets>
-  </object>
 </interface>

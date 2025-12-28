@@ -127,7 +127,9 @@ var Window = GObject.registerClass({
 
     onRecorderStopped(widget, recording) {
         this._recordingList.insert(0, recording);
-        this._recordingListWidget.list.get_row_at_index(0).editMode = true;
+        const row = this._recordingListWidget.list.get_row_at_index(0);
+        row.isNewRecording = true;
+        row.editMode = true;
         this.state = WindowState.LIST;
     }
 
